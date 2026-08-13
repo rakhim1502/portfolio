@@ -1,47 +1,54 @@
 <!DOCTYPE html>
 <html lang="uz">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rakhim.dev — Fullstack Developer</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
   <!-- LOADER -->
   <div id="loader">
-    <div class="loader-logo">Rakhim.dev</div>
-    <div class="loader-bar-wrap">
-      <div class="loader-bar" id="loaderBar"></div>
+    <canvas id="loader-canvas"></canvas>
+    <div class="loader-inner">
+      <div class="loader-logo">Rakhim<span>.dev</span></div>
+      <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+      <div class="loader-pct" id="loaderPct">0%</div>
     </div>
-    <div class="loader-pct" id="loaderPct">0%</div>
   </div>
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise-overlay"></div>
 
   <!-- SCROLL PROGRESS -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- CURSOR -->
-  <div class="cursor" id="cursor"></div>
+  <div class="cursor" id="cursor">
+    <div class="cursor-inner"></div>
+  </div>
   <div class="cursor-ring" id="cursorRing"></div>
+  <svg class="cursor-trail-svg" id="cursorSvg" width="100vw" height="100vh">
+    <path id="trailPath" fill="none" stroke="rgba(124,109,250,0.15)" stroke-width="2"/>
+  </svg>
 
   <!-- BACK TO TOP -->
-  <button class="back-top" id="backTop" aria-label="Yuqoriga">↑</button>
+  <button class="back-top" id="backTop" aria-label="Yuqoriga">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 12V4M4 8l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
 
   <!-- NAV -->
   <nav id="navbar">
-    <div class="logo">Rakhim.dev</div>
+    <div class="logo" id="navLogo">Rakhim<span>.dev</span></div>
     <ul class="nav-links">
       <li><a href="#about" data-section="about">Haqimda</a></li>
       <li><a href="#skills" data-section="skills">Ko'nikmalar</a></li>
       <li><a href="#projects" data-section="projects">Loyihalar</a></li>
       <li><a href="#experience" data-section="experience">Tajriba</a></li>
     </ul>
-    <a href="#contact" class="nav-btn">Bog'lanish</a>
+    <a href="#contact" class="nav-btn magnetic">Bog'lanish</a>
     <button class="hamburger" id="hamburger" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
@@ -49,348 +56,316 @@
 
   <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#about" class="mob-link">Haqimda</a>
-    <a href="#skills" class="mob-link">Ko'nikmalar</a>
-    <a href="#projects" class="mob-link">Loyihalar</a>
-    <a href="#experience" class="mob-link">Tajriba</a>
-    <a href="#contact" class="nav-btn mob-link">Bog'lanish</a>
+    <div class="mob-bg"></div>
+    <a href="#about" class="mob-link"><span>01</span>Haqimda</a>
+    <a href="#skills" class="mob-link"><span>02</span>Ko'nikmalar</a>
+    <a href="#projects" class="mob-link"><span>03</span>Loyihalar</a>
+    <a href="#experience" class="mob-link"><span>04</span>Tajriba</a>
+    <a href="#contact" class="mob-link mob-cta"><span>05</span>Bog'lanish</a>
   </div>
 
-  <!-- HERO -->
+  <!-- ===== HERO ===== -->
   <section class="hero" id="about">
-    <canvas id="particles-canvas"></canvas>
+    <canvas id="three-canvas"></canvas>
     <div class="hero-bg"></div>
     <div class="grid-overlay"></div>
+
+    <!-- Scanline effect -->
+    <div class="scanlines"></div>
+
     <div class="hero-content">
       <div class="hero-tag">
         <span class="tag-dot"></span>
-        Fullstack Developer · Buxoro, O'zbekiston
+        <span class="tag-text">Fullstack Developer · Buxoro, O'zbekiston</span>
+        <span class="tag-blink">_</span>
       </div>
-      <h1>
-        Salom, men
-        <span id="heroName">Raximbek</span>
+
+      <h1 class="hero-h1">
+        <div class="h1-line">Salom, men</div>
+        <div class="h1-name" id="heroName">
+          <span class="glitch" data-text="Raximbek">Raximbek</span>
+        </div>
       </h1>
+
       <p class="hero-sub">
-        Men <em>Frontend va Backend</em> texnologiyalari bo'yicha tajribali fullstack dasturchi.
-        Murakkab g'oyalarni <em><span class="typed-wrapper" id="typedText"></span><span
-            class="typed-cursor"></span></em> tatbiq etaman.
+        Men <em>Frontend va Backend</em> texnologiyalari bo'yicha<br>
+        tajribali fullstack dasturchi. Murakkab g'oyalarni<br>
+        <em class="typed-em"><span id="typedText"></span><span class="typed-cursor">|</span></em> tatbiq etaman.
       </p>
+
       <div class="hero-actions">
-        <a href="#projects" class="btn-primary magnetic">Loyihalarni ko'rish →</a>
-        <a href="cv/Web-программист.pdf" download class="btn-secondary magnetic">CV Yuklab olish</a>
+        <a href="#projects" class="btn-primary magnetic">
+          <span class="btn-text">Loyihalarni ko'rish</span>
+          <span class="btn-arrow">→</span>
+          <span class="btn-glow"></span>
+        </a>
+        <a href="cv/Web-программист.pdf" download class="btn-secondary magnetic">
+          <span>CV Yuklab olish</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v8M3 7l4 4 4-4M2 12h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
+
       <div class="hero-stats">
         <div class="stat-item">
-          <div class="stat-num" data-count="2"><span>0</span><span>+</span></div>
+          <div class="stat-num" data-count="2"><span class="count-val">0</span><span class="count-plus">+</span></div>
           <div class="stat-label">Yillik tajriba</div>
         </div>
+        <div class="stat-sep"></div>
         <div class="stat-item">
-          <div class="stat-num" data-count="10"><span>0</span><span>+</span></div>
+          <div class="stat-num" data-count="10"><span class="count-val">0</span><span class="count-plus">+</span></div>
           <div class="stat-label">Tugatilgan loyiha</div>
         </div>
+        <div class="stat-sep"></div>
         <div class="stat-item">
-          <div class="stat-num" data-count="10"><span>0</span><span>+</span></div>
+          <div class="stat-num" data-count="10"><span class="count-val">0</span><span class="count-plus">+</span></div>
           <div class="stat-label">Texnologiya</div>
         </div>
       </div>
     </div>
+
     <div class="hero-visual">
       <div class="code-card" id="codeCard">
         <div class="code-header">
-          <div class="dot r"></div>
-          <div class="dot y"></div>
-          <div class="dot g"></div>
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <span class="code-filename">developer.js</span>
         </div>
-        <div class="code-line" id="cl0"><span class="cm">// Fullstack Developer</span></div>
-        <div class="code-line" id="cl1"><span class="kw">const</span> <span class="var">developer</span> <span
-            class="op">=</span> {</div>
-        <div class="code-line" id="cl2">&nbsp;&nbsp;<span class="fn">name</span><span class="op">:</span> <span
-            class="str">"Raximbek"</span>,</div>
-        <div class="code-line" id="cl3">&nbsp;&nbsp;<span class="fn">role</span><span class="op">:</span> <span
-            class="str">"Fullstack Dev"</span>,</div>
-        <div class="code-line" id="cl4">&nbsp;&nbsp;<span class="fn">stack</span><span class="op">:</span> [</div>
-        <div class="code-line" id="cl5">&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"React"</span>, <span
-            class="str">"Node.js"</span>,</div>
-        <div class="code-line" id="cl6">&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"PostgreSQL"</span>, <span
-            class="str">"Docker"</span></div>
-        <div class="code-line" id="cl7">&nbsp;&nbsp;],</div>
-        <div class="code-line" id="cl8">&nbsp;&nbsp;<span class="fn">passion</span><span class="op">:</span> <span
-            class="str">"Clean code 🚀"</span>,</div>
-        <div class="code-line" id="cl9">&nbsp;&nbsp;<span class="fn">available</span><span class="op">:</span> <span
-            class="num">true</span></div>
-        <div class="code-line" id="cl10">};</div>
+        <div class="code-body">
+          <div class="code-line" id="cl0"><span class="ln">01</span><span class="cm">// Fullstack Developer</span></div>
+          <div class="code-line" id="cl1"><span class="ln">02</span><span class="kw">const</span> <span class="var">dev</span> <span class="op">=</span> {</div>
+          <div class="code-line" id="cl2"><span class="ln">03</span>&nbsp;&nbsp;<span class="fn">name</span><span class="op">:</span> <span class="str">"Raximbek"</span>,</div>
+          <div class="code-line" id="cl3"><span class="ln">04</span>&nbsp;&nbsp;<span class="fn">role</span><span class="op">:</span> <span class="str">"Fullstack"</span>,</div>
+          <div class="code-line" id="cl4"><span class="ln">05</span>&nbsp;&nbsp;<span class="fn">stack</span><span class="op">:</span> [</div>
+          <div class="code-line" id="cl5"><span class="ln">06</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"React"</span>, <span class="str">"Node.js"</span>,</div>
+          <div class="code-line" id="cl6"><span class="ln">07</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"PostgreSQL"</span>, <span class="str">"Docker"</span></div>
+          <div class="code-line" id="cl7"><span class="ln">08</span>&nbsp;&nbsp;],</div>
+          <div class="code-line" id="cl8"><span class="ln">09</span>&nbsp;&nbsp;<span class="fn">passion</span><span class="op">:</span> <span class="str">"Clean code 🚀"</span>,</div>
+          <div class="code-line" id="cl9"><span class="ln">10</span>&nbsp;&nbsp;<span class="fn">available</span><span class="op">:</span> <span class="kw">true</span></div>
+          <div class="code-line" id="cl10"><span class="ln">11</span>};</div>
+        </div>
+        <div class="code-footer">
+          <span class="status-dot"></span> ready to build
+        </div>
       </div>
+      <div class="tech-badge badge-react" style="--delay:0s">⚛ React</div>
+      <div class="tech-badge badge-node" style="--delay:0.6s">⬢ Node.js</div>
+      <div class="tech-badge badge-db" style="--delay:1.2s">🗄 PostgreSQL</div>
+      <div class="tech-badge badge-docker" style="--delay:1.8s">🐳 Docker</div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-hint">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll</span>
     </div>
   </section>
 
-  <!-- SKILLS -->
+  <!-- ===== SKILLS ===== -->
   <section class="skills-section" id="skills">
-    <div class="section-label reveal">// 02. Ko'nikmalar</div>
-    <h2 class="section-title reveal d1">Texnik ekspertiza</h2>
-    <p class="section-sub reveal d2">Frontend dan Backend gacha — to'liq texnologiya steki</p>
-    <div class="skills-grid">
-      <div class="skill-card c1 reveal d1 tilt-card">
-        <div class="skill-icon">⚛️</div>
-        <div class="skill-name">Frontend</div>
-        <div class="skill-desc">Zamonaviy va responsive UI/UX yaratish, interaktiv veb ilovalar ishlab chiqish</div>
-        <div class="skill-tags">
-          <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span
-            class="tag">Tailwind</span>
-        </div>
-        <div class="skill-bar-wrap">
-          <div class="skill-pct">92%</div>
-          <div class="skill-bar">
-            <div class="skill-bar-fill" data-width="92"></div>
-          </div>
-        </div>
+    <!-- Horizontal marquee -->
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span>React</span><span>Node.js</span><span>TypeScript</span><span>PostgreSQL</span>
+        <span>Docker</span><span>MongoDB</span><span>Python</span><span>FastAPI</span>
+        <span>Next.js</span><span>Redis</span><span>GraphQL</span><span>Tailwind</span>
+        <span>React</span><span>Node.js</span><span>TypeScript</span><span>PostgreSQL</span>
+        <span>Docker</span><span>MongoDB</span><span>Python</span><span>FastAPI</span>
+        <span>Next.js</span><span>Redis</span><span>GraphQL</span><span>Tailwind</span>
       </div>
-      <div class="skill-card c2 reveal d2 tilt-card">
-        <div class="skill-icon">🔧</div>
-        <div class="skill-name">Backend</div>
-        <div class="skill-desc">RESTful API va GraphQL, microservices arxitekturasi, server-side logic</div>
-        <div class="skill-tags">
-          <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Python</span><span
-            class="tag">FastAPI</span>
+    </div>
+
+    <div class="skills-inner">
+      <div class="section-label reveal">// 02. Ko'nikmalar</div>
+      <h2 class="section-title reveal d1">Texnik ekspertiza</h2>
+      <p class="section-sub reveal d2">Frontend dan Backend gacha — to'liq texnologiya steki</p>
+
+      <div class="skills-layout">
+        <div class="skill-orb-wrap reveal-left">
+          <canvas id="skill-globe"></canvas>
+          <div class="orb-hint">drag to rotate</div>
         </div>
-        <div class="skill-bar-wrap">
-          <div class="skill-pct">88%</div>
-          <div class="skill-bar">
-            <div class="skill-bar-fill" data-width="88"></div>
+        <div class="skills-grid">
+          <div class="skill-card c1 reveal d1 tilt-card">
+            <div class="skill-icon-wrap"><div class="skill-icon">⚛️</div><div class="skill-glow g1"></div></div>
+            <div class="skill-name">Frontend</div>
+            <div class="skill-desc">Zamonaviy va responsive UI/UX yaratish, interaktiv veb ilovalar</div>
+            <div class="skill-tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span></div>
+            <div class="skill-bar-wrap"><div class="skill-pct">92%</div><div class="skill-bar"><div class="skill-bar-fill" data-width="92"></div></div></div>
           </div>
-        </div>
-      </div>
-      <div class="skill-card c3 reveal d3 tilt-card">
-        <div class="skill-icon">🗄️</div>
-        <div class="skill-name">Database</div>
-        <div class="skill-desc">Ma'lumotlar bazasini loyihalash, optimizatsiya va boshqarish</div>
-        <div class="skill-tags">
-          <span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span
-            class="tag">Prisma</span>
-        </div>
-        <div class="skill-bar-wrap">
-          <div class="skill-pct">85%</div>
-          <div class="skill-bar">
-            <div class="skill-bar-fill" data-width="85"></div>
+          <div class="skill-card c2 reveal d2 tilt-card">
+            <div class="skill-icon-wrap"><div class="skill-icon">🔧</div><div class="skill-glow g2"></div></div>
+            <div class="skill-name">Backend</div>
+            <div class="skill-desc">RESTful API va GraphQL, microservices arxitekturasi</div>
+            <div class="skill-tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Python</span><span class="tag">FastAPI</span></div>
+            <div class="skill-bar-wrap"><div class="skill-pct">88%</div><div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div></div>
+          </div>
+          <div class="skill-card c3 reveal d3 tilt-card">
+            <div class="skill-icon-wrap"><div class="skill-icon">🗄️</div><div class="skill-glow g3"></div></div>
+            <div class="skill-name">Database</div>
+            <div class="skill-desc">Ma'lumotlar bazasini loyihalash, optimizatsiya va boshqarish</div>
+            <div class="skill-tags"><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">Prisma</span></div>
+            <div class="skill-bar-wrap"><div class="skill-pct">85%</div><div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects" class="projects-section">
     <div class="section-label reveal">// 03. Loyihalar</div>
     <h2 class="section-title reveal d1">So'nggi ishlar</h2>
     <p class="section-sub reveal d2">Real muammolarni hal qiluvchi ilovalar</p>
+
+    <div class="project-filters reveal d3">
+      <button class="filter-btn active" data-filter="all">Barchasi</button>
+      <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+      <button class="filter-btn" data-filter="education">Ta'lim</button>
+      <button class="filter-btn" data-filter="travel">Sayohat</button>
+      <button class="filter-btn" data-filter="game">O'yin</button>
+    </div>
+
     <div class="projects-grid">
 
-      <div class="project-card p1 reveal d1">
+      <div class="project-card p1 reveal d1" data-category="ecommerce">
         <div class="project-thumb">
-          <div class="thumb-icon">
-            <img class="project_img" src="./img/Screenshot 2026-08-05 225137.png" alt="Sherkhan asalchi">
-          </div>
+          <img class="project_img" src="./img/Screenshot 2026-08-05 225137.png" alt="Sherkhan">
           <div class="thumb-overlay"></div>
           <span class="project-badge badge-live">● Live</span>
+          <div class="project-links-hover">
+            <a href="https://www.sherkhanasalchi.uz/" target="_blank" class="ph-link">↗ Demo</a>
+            <a href="https://github.com/rakhim1502/sherkhan_asalchi" target="_blank" class="ph-link">⌥ Code</a>
+          </div>
         </div>
         <div class="project-body">
-          <div class="project-name">Sherkhan asalchi — E-commerce Platform</div>
-          <div class="project-desc">To'liq e-commerce platforma: mahsulot katalogi, savat, to'lov tizimi va admin panel.
-          </div>
-          <div class="project-stack">
-            <span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span
-              class="tag">React</span>
-          </div>
-          <div class="project-links">
-            <a href="https://www.sherkhanasalchi.uz/" target="_blank" class="plink">↗ Demo</a>
-            <a href="https://github.com/rakhim1502/sherkhan_asalchi" target="_blank" class="plink">⌥ GitHub</a>
-          </div>
+          <div class="project-name">Sherkhan asalchi</div>
+          <div class="project-desc">To'liq e-commerce platforma: mahsulot katalogi, savat, to'lov tizimi va admin panel.</div>
+          <div class="project-stack"><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">React</span></div>
         </div>
       </div>
 
-
-      <div class="project-card p5 reveal d5">
+      <div class="project-card p5 reveal d2" data-category="game">
         <div class="project-thumb">
-          <div class="thumb-icon">
-            <img src="./img/mafia.jpg" alt="ChatFlow Messaging App" class="project_img ">
-          </div>
+          <img src="./img/mafia.jpg" alt="Mafia" class="project_img">
           <div class="thumb-overlay"></div>
           <span class="project-badge badge-live">● Live</span>
+          <div class="project-links-hover">
+            <a href="https://mafia-game-roan-pi.vercel.app/" target="_blank" class="ph-link">↗ Demo</a>
+            <a href="https://github.com/rakhim1502/MafiaGame" target="_blank" class="ph-link">⌥ Code</a>
+          </div>
         </div>
         <div class="project-body">
           <div class="project-name">Mafia Online game</div>
-          <div class="project-desc">butun dunyodan kelgan o'yinchilar bilan birga o'ynaladigan intellektual va
-            psixologik onlayn o'yin</div>
-          <div class="project-stack">
-            <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span
-              class="tag">Express</span>
-          </div>
-          <div class="project-links">
-            <a href="https://mafia-game-roan-pi.vercel.app/" target="_blank" class="plink">↗ Demo</a>
-            <a href="https://github.com/rakhim1502/MafiaGame" target="_blank" class="plink">⌥ GitHub</a>
-          </div>
+          <div class="project-desc">Butun dunyodan kelgan o'yinchilar bilan intellektual va psixologik onlayn o'yin.</div>
+          <div class="project-stack"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Socket.io</span></div>
         </div>
       </div>
 
-      <div class="project-card p6 reveal d6">
+      <div class="project-card p6 reveal d3" data-category="travel">
         <div class="project-thumb">
-          <div class="thumb-icon">
-            <img src="./img/jasmin_travel.png" alt="Jasmin Travel Agency" class="project_img ">
-          </div>
+          <img src="./img/jasmin_travel.png" alt="Jasmin" class="project_img">
           <div class="thumb-overlay"></div>
           <span class="project-badge badge-live">● Live</span>
+          <div class="project-links-hover">
+            <a href="https://jasmin-travel.vercel.app/" target="_blank" class="ph-link">↗ Demo</a>
+            <a href="https://github.com/rakhim1502/jasmin_travel" target="_blank" class="ph-link">⌥ Code</a>
+          </div>
         </div>
         <div class="project-body">
           <div class="project-name">Jasmin Travel Agency</div>
-          <div class="project-desc">Sayohat agentligi uchun tur bron qilish tizimi</div>
-          <div class="project-stack">
-            <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span
-              class="tag">Express</span>
-          </div>
-          <div class="project-links">
-            <a href="https://jasmin-travel.vercel.app/" target="_blank" class="plink">↗ Demo</a>
-            <a href="https://github.com/rakhim1502/jasmin_travel" target="_blank" class="plink">⌥ GitHub</a>
-          </div>
+          <div class="project-desc">Sayohat agentligi uchun tur bron qilish tizimi va zamonaviy UI.</div>
+          <div class="project-stack"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Express</span></div>
         </div>
       </div>
 
-
-      <div class="project-card p7 reveal d7">
+      <div class="project-card p7 reveal d4" data-category="education">
         <div class="project-thumb">
-          <div class="thumb-icon">
-            <img src="./img/harry_potter.png" alt="Harry Potter Academy" class="project_img ">
-          </div>
+          <img src="./img/harry_potter.png" alt="Harry Potter" class="project_img">
           <div class="thumb-overlay"></div>
           <span class="project-badge badge-live">● Live</span>
+          <div class="project-links-hover">
+            <a href="https://harry-potter-academy.vercel.app/" target="_blank" class="ph-link">↗ Demo</a>
+            <a href="https://github.com/rakhim1502/harry-potter-academy" target="_blank" class="ph-link">⌥ Code</a>
+          </div>
         </div>
         <div class="project-body">
           <div class="project-name">Harry Potter Academy</div>
-          <div class="project-desc">Premium Ta'lim Markazi o'zingizning kelajagingizni biz bilan boshlang</div>
-          <div class="project-stack">
-            <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span
-              class="tag">Express</span>
-          </div>
-          <div class="project-links">
-            <a href="https://harry-potter-academy.vercel.app/" target="_blank" class="plink">↗ Demo</a>
-            <a href="https://github.com/rakhim1502/harry-potter-academy" target="_blank" class="plink">⌥ GitHub</a>
-          </div>
+          <div class="project-desc">Premium ta'lim markazi — o'zingizning kelajagingizni biz bilan boshlang.</div>
+          <div class="project-stack"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Express</span></div>
         </div>
       </div>
 
-
-
-
-
-
-      <div class="project-card p3 reveal d3">
+      <div class="project-card p3 reveal d5" data-category="ecommerce">
         <div class="project-thumb">
-          <div class="thumb-icon">
-            <img src="./img/makon_Shop.png" alt="Makon Shop" class="project_img">
-          </div>
+          <img src="./img/makon_Shop.png" alt="Makon" class="project_img">
           <div class="thumb-overlay"></div>
           <span class="project-badge badge-live">● Live</span>
+          <div class="project-links-hover">
+            <a href="https://makon-shop.vercel.app/" target="_blank" class="ph-link">↗ Demo</a>
+            <a href="https://github.com/rakhim1502/makon_shop" target="_blank" class="ph-link">⌥ Code</a>
+          </div>
         </div>
         <div class="project-body">
           <div class="project-name">Makon Shop</div>
-          <div class="project-desc">Makon.Shop — tog'ga yoki tabiat qo'yniga yo'l olgan har bir sarguzashtseverning
-            ishonchli hamkoridir.
-          </div>
-          <div class="project-stack">
-            <span class="tag">React</span><span class="tag">Express</span><span class="tag">Node.js</span><span
-              class="tag">MongoDB</span>
-          </div>
-          <div class="project-links">
-            <a href="https://makon-shop.vercel.app/" target="_blank" class="plink">↗ Demo</a>
-            <a href="https://github.com/rakhim1502/makon_shop" target="_blank" class="plink">⌥ GitHub</a>
-          </div>
+          <div class="project-desc">Tog'ga yoki tabiat qo'yniga yo'l olgan sarguzashtseverlar uchun do'kon.</div>
+          <div class="project-stack"><span class="tag">React</span><span class="tag">Express</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
         </div>
       </div>
 
-
-      <div class="project-card p8 reveal d8">
+      <div class="project-card p8 reveal d6" data-category="education">
         <div class="project-thumb">
-          <div class="thumb-icon">
-            <img src="./img/xuron_education.png" alt="Xuron Education" class="project_img ">
-          </div>
+          <img src="./img/xuron_education.png" alt="Xuron" class="project_img">
           <div class="thumb-overlay"></div>
           <span class="project-badge badge-live">● Live</span>
+          <div class="project-links-hover">
+            <a href="https://xuron-education-full.vercel.app/" target="_blank" class="ph-link">↗ Demo</a>
+            <a href="https://github.com/rakhim1502/xuron-education-full" target="_blank" class="ph-link">⌥ Code</a>
+          </div>
         </div>
         <div class="project-body">
           <div class="project-name">Xuron Education</div>
-          <div class="project-desc">Xuron Education — professional mentorlar, zamonaviy o'quv dasturlari va kafolatlangan natijalar bilan ta'lim olishning eng qulay usuli.</div>
-          <div class="project-stack">
-            <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span
-              class="tag">Express</span>
-          </div>
-          <div class="project-links">
-            <a href="https://xuron-education-full.vercel.app/" target="_blank" class="plink">↗ Demo</a>
-            <a href="https://github.com/rakhim1502/xuron-education-full" target="_blank" class="plink">⌥ GitHub</a>
-          </div>
+          <div class="project-desc">Professional mentorlar va zamonaviy o'quv dasturlari bilan ta'lim olish.</div>
+          <div class="project-stack"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Express</span></div>
         </div>
       </div>
 
-
-
-
-
-
-      <div class="project-card p2 reveal d2">
+      <div class="project-card p2 reveal d7" data-category="ecommerce">
         <div class="project-thumb">
-          <div class="thumb-icon">
-            <img src="./img/piknic_uz.png" alt="Piknic_uz" class="project_img">
-          </div>
+          <img src="./img/piknic_uz.png" alt="Piknic" class="project_img">
           <div class="thumb-overlay"></div>
           <span class="project-badge badge-live">● Live</span>
+          <div class="project-links-hover">
+            <a href="https://picnik-uz.vercel.app/" target="_blank" class="ph-link">↗ Demo</a>
+            <a href="https://github.com/rakhim1502/picnik_uz" target="_blank" class="ph-link">⌥ Code</a>
+          </div>
         </div>
         <div class="project-body">
-          <div class="project-name">Piknic_uz - E-commerce Platform</div>
-          <div class="project-desc">
-            To'liq e-commerce platforma: mahsulot katalogi, savat, to'lov tizimi va admin panel.
-          </div>
-          <div class="project-stack">
-            <span class="tag">React</span><span class="tag">Express</span><span class="tag">Node.js</span><span
-              class="tag">MongoDB</span>
-          </div>
-          <div class="project-links">
-            <a href="https://picnik-uz.vercel.app/" target="_blank" class="plink">↗ Demo</a>
-            <a href="https://github.com/rakhim1502/picnik_uz" target="_blank" class="plink">⌥ GitHub</a>
-          </div>
+          <div class="project-name">Piknic_uz E-commerce</div>
+          <div class="project-desc">To'liq e-commerce platforma: mahsulot katalogi, savat va admin panel.</div>
+          <div class="project-stack"><span class="tag">React</span><span class="tag">Express</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
         </div>
       </div>
 
-      <div class="project-card p4 reveal d4">
+      <div class="project-card p4 reveal d8" data-category="ecommerce">
         <div class="project-thumb">
-          <div class="thumb-icon">
-            <img src="./img/event_booking.png" alt="Event Booking System" class="project_img">
-          </div>
+          <img src="./img/event_booking.png" alt="Event" class="project_img">
           <div class="thumb-overlay"></div>
           <span class="project-badge badge-live">● Live</span>
+          <div class="project-links-hover">
+            <a href="https://booking-event-ecru.vercel.app/" target="_blank" class="ph-link">↗ Demo</a>
+            <a href="https://github.com/rakhim1502/booking-event" target="_blank" class="ph-link">⌥ Code</a>
+          </div>
         </div>
         <div class="project-body">
           <div class="project-name">Event-booking system</div>
-          <div class="project-desc">har qanday miqyosdagi tadbirlarni tashkil etish va chiptalar sotishни
-            avtomatlashtiruvchi zamonaviy platforma
-          </div>
-          <div class="project-stack">
-            <span class="tag">React</span><span class="tag">Express</span><span class="tag">Node.js</span><span
-              class="tag">MongoDB</span>
-          </div>
-          <div class="project-links">
-            <a href="https://booking-event-ecru.vercel.app/" target="_blank" class="plink">↗ Demo</a>
-            <a href="https://github.com/rakhim1502/booking-event" target="_blank" class="plink">⌥ GitHub</a>
-          </div>
+          <div class="project-desc">Har qanday miqyosdagi tadbirlarni tashkil etish va chipta sotish platformasi.</div>
+          <div class="project-stack"><span class="tag">React</span><span class="tag">Express</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
         </div>
       </div>
-
-
-
-
-
-
 
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
+  <!-- ===== EXPERIENCE ===== -->
   <section class="timeline-section" id="experience">
     <div class="section-label reveal">// 04. Tajriba</div>
     <h2 class="section-title reveal d1">Ish tarixi</h2>
@@ -398,43 +373,60 @@
     <div class="timeline" id="timeline">
       <div class="timeline-progress" id="timelineProgress"></div>
       <div class="t-item reveal d3">
-        <div class="t-dot"></div>
-        <div class="t-date">2025 — hozir</div>
-        <div class="t-title">Junior Developer</div>
-        <div class="t-place">Freelance</div>
-        <div class="t-desc">Kichik va o'rta biznes uchun veb saytlar va oddiy ilovalar ishlab chiqish.</div>
+        <div class="t-dot"><div class="t-dot-inner"></div></div>
+        <div class="t-content">
+          <div class="t-date">2025 — hozir</div>
+          <div class="t-title">Junior Developer</div>
+          <div class="t-place">Freelance</div>
+          <div class="t-desc">Kichik va o'rta biznes uchun veb saytlar va oddiy ilovalar ishlab chiqish.</div>
+          <div class="t-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- ===== CONTACT ===== -->
   <section id="contact" class="contact-section">
-    <div class="section-label reveal">// 05. Aloqa</div>
-    <h2 class="section-title reveal d1">Bog'lanish</h2>
-    <p class="section-sub reveal d2" style="margin-bottom:2.5rem">Yangi loyiha yoki hamkorlik uchun men bilan bog'laning
-    </p>
-    <div class="contact-card reveal-scale">
-      <div class="contact-text">
-        Hozirda yangi freelance va to'liq vaqtli imkoniyatlarga ochiqman.
-        Loyihangiz bo'yicha gaplashaylik — birgalikda ajoyib narsa yaratamiz!
-      </div>
-      <div class="contact-links">
-        <a href="mailto:uzbrm95@gmail.com" class="c-link magnetic"><span>✉️</span> Email yozing</a>
-        <a href="https://www.linkedin.com/in/raximbek-raximov-42b99633b/" class="c-link magnetic"><span>💼</span>
-          LinkedIn</a>
-        <a href="https://github.com/rakhim1502" class="c-link magnetic"><span>🐙</span> GitHub</a>
-        <a href="https://t.me/r_15_02" class="c-link magnetic"><span>✈️</span> Telegram</a>
+    <canvas id="contact-canvas"></canvas>
+    <div class="contact-inner">
+      <div class="section-label reveal">// 05. Aloqa</div>
+      <h2 class="section-title reveal d1">Bog'lanish</h2>
+      <p class="section-sub reveal d2">Yangi loyiha yoki hamkorlik uchun men bilan bog'laning</p>
+      <div class="contact-card reveal-scale">
+        <div class="contact-card-glow"></div>
+        <p class="contact-text">
+          Hozirda yangi freelance va to'liq vaqtli imkoniyatlarga ochiqman.
+          Loyihangiz bo'yicha gaplashaylik — birgalikda ajoyib narsa yaratamiz!
+        </p>
+        <div class="contact-links">
+          <a href="mailto:uzbrm95@gmail.com" class="c-link magnetic">
+            <span class="c-icon">✉️</span><span>Email yozing</span><span class="c-arr">→</span>
+          </a>
+          <a href="https://www.linkedin.com/in/raximbek-raximov-42b99633b/" class="c-link magnetic">
+            <span class="c-icon">💼</span><span>LinkedIn</span><span class="c-arr">→</span>
+          </a>
+          <a href="https://github.com/rakhim1502" class="c-link magnetic">
+            <span class="c-icon">🐙</span><span>GitHub</span><span class="c-arr">→</span>
+          </a>
+          <a href="https://t.me/r_15_02" class="c-link magnetic">
+            <span class="c-icon">✈️</span><span>Telegram</span><span class="c-arr">→</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <div class="footer-text">© 2026 <em>Rakhim.dev</em> — Buxoro, O'zbekiston</div>
-    <div class="footer-text"><span class="footer-hearts">❤️</span> bilan qurildi</div>
+    <div class="footer-left">
+      <div class="footer-logo">Rakhim<span>.dev</span></div>
+      <div class="footer-sub">Buxoro, O'zbekiston — 2026</div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-hearts">❤️</span> bilan qurildi
+    </div>
   </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="script.js"></script>
-
-
 </body>
-
 </html>
