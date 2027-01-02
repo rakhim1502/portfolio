@@ -32,11 +32,5 @@ const config = {
     linkedin: "https://www.linkedin.com/in/raximbek-raximov-42b99633b/",
     github: "https://github.com/rakhim1502",
   },
-
-  // Shablon muallifi (MIT litsenziya). Iltimos, o'chirmang.
-  template: {
-    author: "Naresh Khatri",
-    url: "https://github.com/Naresh-Khatri/3d-portfolio",
-  },
 };
 export { config };
